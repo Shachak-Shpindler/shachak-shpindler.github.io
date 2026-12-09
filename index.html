@@ -924,6 +924,25 @@ html.en .qs { padding: 0 0 0 1rem; }
 .ai-wall img { display: block; inline-size: 100%; block-size: auto; }
 .ai-works .clips { align-items: end; }
 @media (max-width: 860px) { .ai-wall { columns: 2; column-gap: 12px; } .ai-wall .shot { margin-block-end: 12px; } }
+/* v39: אזור העבודות בטלפון */
+/* במכשיר מגע אין ריחוף: הכרטיס מוצג תמיד בצבע ובדוגמה של הפרויקט, ונגיעה נותנת משוב לחיצה קצר */
+@media (hover: none) {
+  .row { background: var(--hb); color: var(--hf); border-color: transparent; }
+  .row .cat, .row .kind { color: var(--hf); opacity: .85; }
+  .row::before { opacity: var(--hpo, .12); }
+  .row .idx { background: var(--hi); color: var(--hif); }
+  .row:hover, .row:focus-visible { transform: none; }
+  .row:hover .thumb img, .row:focus-visible .thumb img { transform: none; }
+  .row:active { transform: scale(.98); transition-duration: .1s; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) { .row:active { transform: none; } }
+/* מסך צר: התמונה למעלה ברוחב מלא והטקסט מתחתיה, כדי שלא יידחס לטור צר. עיגול המספר נשאר בפינה (v28), מעל התמונה */
+@media (max-width: 700px) {
+  .row { grid-template-columns: 1fr; grid-template-areas: "thumb" "kind" "ttl" "cat"; row-gap: 4px; padding: 12px; }
+  .row .thumb { inline-size: 100%; aspect-ratio: 16 / 7; margin-block-end: 8px; }
+  .row .kind { padding-inline-start: 0; }
+  .row .idx { z-index: 1; inset-block-start: 20px; inset-inline-end: 20px; inline-size: 32px; block-size: 32px; box-shadow: 0 2px 6px rgb(0 0 0 / .25); }
+}
 </style>
 </head>
 <body>
