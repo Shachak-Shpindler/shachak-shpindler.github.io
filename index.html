@@ -1047,15 +1047,17 @@ main :is(.proj-note, .sub-lead, .proj-meta, .proj-head p, .worlds-head p, .sub >
   html .pb-wrap.pb-landed svg path[fill="#462C8C"] { fill: #462C8C !important; }
 }
 
-/* 15.12: כפתור "צור קשר" שמלווה את הקורא בנייד – בפינה הימנית התחתונה (אזור האגודל), בשתי השפות.
-   לפי מדריך המותג: כפתור אייקון בלבד = עיגול אטום 48px עם מסגרת 2px ושם לקורא מסך; אייקון בקו 2 עם קצוות מעוגלים.
-   הצבעים מתחלפים עם החלק שבו נמצאים (רקע, כותרת והדגשה של אותו חלק) כדי שלא יפריע; עיגול 40px ואזור לחיצה 48px. במחשב הוא לא מוצג (ממתין להחלטה של שחק) */
-.cta-float { display: none; }
+/* 15.12: כפתור "צור קשר" שמלווה את הקורא לאורך כל האתר – בפינה הימנית התחתונה, בשתי השפות.
+   לפי מדריך המותג: כפתור אייקון בלבד, עיגול אטום עם מסגרת 2px ושם לקורא מסך; אייקון בקו 2 עם קצוות מעוגלים.
+   הצבעים מתחלפים עם החלק שבו נמצאים (רקע, כותרת והדגשה של אותו חלק) כדי שלא יפריע.
+   במחשב 48px; בנייד עיגול 40px עם אזור לחיצה של 48px */
+.cta-float { position: fixed; z-index: 58; inset-block-end: 24px; right: 24px; display: grid; place-items: center; box-sizing: border-box; inline-size: 48px; block-size: 48px; border-radius: 50%; background: var(--bg); color: var(--head); border: 2px solid var(--accent); box-shadow: 0 2px 10px rgb(0 0 0 / .22); transition: opacity .25s ease, visibility .25s ease, background-color .6s ease, color .6s ease, border-color .6s ease; }
+.cta-float svg { inline-size: 22px; block-size: 22px; }
+.cta-float.is-off { opacity: 0; visibility: hidden; }
 @media (max-width: 960px) {
-  .cta-float { position: fixed; z-index: 58; inset-block-end: calc(18px + env(safe-area-inset-bottom, 0px)); right: 18px; display: grid; place-items: center; box-sizing: border-box; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--bg); color: var(--head); border: 2px solid var(--accent); box-shadow: 0 2px 10px rgb(0 0 0 / .22); transition: opacity .25s ease, visibility .25s ease, background-color .6s ease, color .6s ease, border-color .6s ease; }
+  .cta-float { inset-block-end: calc(18px + env(safe-area-inset-bottom, 0px)); right: 18px; inline-size: 40px; block-size: 40px; }
   .cta-float::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* אזור לחיצה של 48px סביב עיגול של 40px */
   .cta-float svg { inline-size: 20px; block-size: 20px; }
-  .cta-float.is-off { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .cta-float { transition: none; } }
 </style>
