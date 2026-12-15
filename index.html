@@ -139,7 +139,7 @@ mark { background: linear-gradient(transparent 58%, var(--mark) 58%); color: inh
 .row .ttl { grid-area: ttl; align-self: center; font-size: clamp(1.25rem, 3.4vw, 2rem); font-weight: 700; line-height: 1.2; min-inline-size: 0; }
 .row .cat { grid-area: cat; align-self: start; color: var(--soft); font-size: .9375rem; transition: color .25s ease; }
 .row .thumb { grid-area: thumb; inline-size: clamp(96px, 24vw, 217px); aspect-ratio: 217 / 112; border-radius: var(--r-s); overflow: hidden; background: var(--pill); color: var(--accent); display: grid; place-items: center; text-align: center; }
-.row .thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; filter: grayscale(1); transition: filter .25s ease, transform .4s ease; }
+.row .thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .4s ease; }
 .row .thumb--stat { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .row .thumb--mark { background: transparent; overflow: visible; }
 .row .thumb--mark img { inline-size: auto; block-size: 86%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)); }
@@ -153,7 +153,7 @@ mark { background: linear-gradient(transparent 58%, var(--mark) 58%); color: inh
 .row:hover, .row:focus-visible { background: var(--violet); color: #ffffff; transform: translateY(-2px); }
 .row:hover .cat, .row:focus-visible .cat, .row:hover .kind, .row:focus-visible .kind { color: #ffffff; }
 .row:hover .idx, .row:focus-visible .idx { background: var(--yellow); color: var(--ink); }
-.row:hover .thumb img, .row:focus-visible .thumb img { filter: none; transform: scale(1.04); }
+.row:hover .thumb img, .row:focus-visible .thumb img { transform: scale(1.04); }
 @media (hover: none) { .row .thumb img { filter: none; } }
 
 /* צל עדין לטקסט בהיר על רקע צבעוני עם דוגמה, כדי שיקרא בקלות */
