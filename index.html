@@ -985,7 +985,21 @@ html.js:is([data-theme="sun"], [data-theme="banana"], [data-theme="rayman"], [da
 .car-dots .dot.on { background: transparent; transform: none; }
 .car-dots .dot.on::before { opacity: 1; background: var(--accent); transform: scale(1.25); }
 .car-dots .dot:hover::before { opacity: .8; }
-@media (max-width: 960px) { .pat--brand { display: none; } }
+/* נייד (עד 960px): אין שוליים פנויים, אז הדפוס יושב מאחורי התוכן בחצי עוצמה (גרסה C, בחירה של שחק 15.12).
+   האריח המסובב מתחבר למעלה ולמטה בלי תפר, והסקריפט מזיז אותו יחד עם הגלילה – כך רואים עוד ועוד ממנו. המחשב לא מושפע */
+@media (max-width: 960px) {
+  html.js .backdrop { overflow: hidden; }
+  .pat--brand { inset: 0 0 auto 0; block-size: calc(100% + var(--pat-h, 2200px)); background-image: url(assets/pattern-brand-light-ccw.svg); background-size: 100% auto; background-repeat: repeat-y; background-position: center top; -webkit-mask-image: none; mask-image: none; will-change: transform; }
+  html.js:is([data-theme="paper"], [data-theme="alt"]) .pat--brand { opacity: .5; }
+  .hero-ctas .btn--ghost { --btn-bg: #ffffff; }
+  .hero-ctas .btn--ghost:hover { --btn-bg: var(--tint); }
+  /* טקסט שיושב ישירות על הדפוס: הילה בצבע הרקע מנקה את הקווים מסביב לאותיות (לא צל כהה) */
+  :is([data-bg="paper"], [data-bg="alt"]) { text-shadow: 0 0 2px var(--bg), 0 0 5px var(--bg), 0 0 9px var(--bg); }
+  :is([data-bg="paper"], [data-bg="alt"]) :is(.btn, button, .part--note, .quote, .how-ask, .article-card, .idx, .num) { text-shadow: none; }
+  /* «איך אני עובד?»: במחשב האייקון גדול פי 1.9; בנייד זה הרחיק אותו מהטקסט (23px הצידה ו-23px למעלה) – כאן הוא בגודל של שאר האייקונים */
+  #about-h .h-ico { font-size: 1em; }
+  #about-h .h-ico svg { inline-size: 100%; block-size: 100%; }
+}
 @media (forced-colors: active) { .btn { border: 2px solid ButtonText; } .hero::before, #contact.close { --fg: #ffffff; --head: #ffffff; --soft: #E9E3F7; --accent: var(--yellow); --btn-bg: var(--yellow); --btn-fg: var(--ink); --focus: #FBC926; color: var(--fg); background-image: none; } }
 
 /* 15.12: שלושה כפתורים בראש הדף – הראשי מלא, השניים האחרים במסגרת */
@@ -1905,6 +1919,24 @@ html[data-theme="rayman"] .pb-wrap.pb-landed svg path[fill="#462C8C"], html[data
     else say(fallback(t));
   });
   document.addEventListener('langchange', function () { msg.textContent = ''; });
+})();
+</script>
+
+<script>
+// נייד בלבד: שכבת הדפוס קבועה מאחורי הדף, ולכן הייתה נראית "תקועה". כאן היא זזה בדיוק כמו הגלילה,
+// ובכל פעם שעוברים גובה של אריח שלם היא חוזרת להתחלה – האריח מתחבר בלי תפר, אז לא רואים את הקפיצה
+(function () {
+  var el = document.querySelector('.pat--brand'); if (!el || !window.matchMedia) return;
+  var mq = matchMedia('(max-width: 960px)'), H = 0, busy = false;
+  function move() { busy = false; if (H) el.style.transform = 'translate3d(0,' + (-(window.scrollY % H)).toFixed(1) + 'px,0)'; }
+  function size() {
+    if (!mq.matches) { H = 0; el.style.transform = ''; el.style.removeProperty('--pat-h'); return; }
+    H = el.clientWidth * 2061 / 382; el.style.setProperty('--pat-h', Math.ceil(H) + 'px'); move();
+  }
+  window.addEventListener('scroll', function () { if (H && !busy) { busy = true; requestAnimationFrame(move); } }, { passive: true });
+  window.addEventListener('resize', size);
+  if (mq.addEventListener) mq.addEventListener('change', size); else mq.addListener(size);
+  size();
 })();
 </script>
 </body>
