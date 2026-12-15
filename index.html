@@ -999,6 +999,9 @@ html.js:is([data-theme="sun"], [data-theme="banana"], [data-theme="rayman"], [da
   /* «איך אני עובד?»: במחשב האייקון גדול פי 1.9; בנייד זה הרחיק אותו מהטקסט (23px הצידה ו-23px למעלה) – כאן הוא בגודל של שאר האייקונים */
   #about-h .h-ico { font-size: 1em; }
   #about-h .h-ico svg { inline-size: 100%; block-size: 100%; }
+  /* כותרת שנשברת לשתי שורות (למשל «בינה מלאכותית» באנגלית): השורות היו ממורכזות בעמודה רחבה והאייקון נשאר רחוק (48–109px).
+     כאן השורות מיושרות לצד של האייקון ובאורך דומה. כותרת של שורה אחת לא משתנה */
+  .sec-h { text-align: start; text-wrap: balance; max-inline-size: 15em; margin-inline: auto; }
 }
 @media (forced-colors: active) { .btn { border: 2px solid ButtonText; } .hero::before, #contact.close { --fg: #ffffff; --head: #ffffff; --soft: #E9E3F7; --accent: var(--yellow); --btn-bg: var(--yellow); --btn-fg: var(--ink); --focus: #FBC926; color: var(--fg); background-image: none; } }
 
