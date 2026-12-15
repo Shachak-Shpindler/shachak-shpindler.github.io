@@ -14,7 +14,8 @@
   function cornerBox() { // הפינה שמול כפתור השפה (הוא מחליף צד בין עברית לאנגלית)
     var w = document.documentElement.clientWidth, lb = document.getElementById('lang-btn'), r = lb && !lb.hidden ? lb.getBoundingClientRect() : null;
     var langOnRight = r && r.width ? (r.left + r.width / 2) > w / 2 : rtl();
-    return { x: langOnRight ? GAP : w - GAP - CORNER, y: GAP, s: CORNER };
+    var c = window.matchMedia && matchMedia('(max-width: 700px)').matches ? 44 : CORNER; // בנייד: קטנה יותר, בתוך עיגול כמו כפתור השפה
+    return { x: langOnRight ? GAP : w - GAP - c, y: GAP, s: c };
   }
   function heroBox() { // ליד השם: בצד שאחרי סוף השורה (שמאל בעברית), בגובה השם
     var h1 = document.querySelector('.hero h1'); if (!h1) return cornerBox();
